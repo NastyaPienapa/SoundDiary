@@ -1,0 +1,63 @@
+﻿<Window x:Class="SoundDiary.AddCollectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новая коллекция"
+        Height="460" Width="430"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#171923">
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Новая коллекция"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Foreground="White"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Название" Foreground="#AAB0C0"/>
+            <TextBox x:Name="NameBox"
+                     Margin="0,6,0,16"
+                     Padding="9"/>
+
+            <TextBlock Text="Настроение" Foreground="#AAB0C0"/>
+            <ComboBox x:Name="MoodBox"
+                      Margin="0,6,0,16"
+                      Padding="8"
+                      SelectedIndex="0">
+                <ComboBoxItem Content="Радость"/>
+                <ComboBoxItem Content="Грусть"/>
+                <ComboBoxItem Content="Спокойствие"/>
+                <ComboBoxItem Content="Энергия"/>
+                <ComboBoxItem Content="Ностальгия"/>
+                <ComboBoxItem Content="Романтика"/>
+                <ComboBoxItem Content="Меланхолия"/>
+                <ComboBoxItem Content="Другое"/>
+            </ComboBox>
+
+            <TextBlock Text="Описание" Foreground="#AAB0C0"/>
+            <TextBox x:Name="DescriptionBox"
+                     Height="90"
+                     Margin="0,6,0,10"
+                     Padding="9"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto"/>
+        </StackPanel>
+
+        <Button Grid.Row="2"
+                Content="Создать коллекцию"
+                Height="42"
+                Background="#8875E8"
+                Foreground="White"
+                FontWeight="Bold"
+                Click="Create_Click"/>
+    </Grid>
+</Window>
