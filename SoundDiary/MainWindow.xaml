@@ -91,6 +91,7 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="2*"/>
                         <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
 
@@ -109,7 +110,14 @@
                         <ComboBoxItem Content="Все жанры" IsSelected="True"/>
                     </ComboBox>
 
-                    <Button Grid.Column="2"
+                    <ComboBox x:Name="SortBox"
+          Grid.Column="2"
+          Height="38"
+          Margin="0,0,10,0"
+          VerticalContentAlignment="Center"
+          ToolTip="Сортировка композиций"/>
+
+                    <Button Grid.Column="3"
                 Content="Сбросить"
                 Width="95"
                 Height="38"

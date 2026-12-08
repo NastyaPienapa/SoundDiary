@@ -31,12 +31,25 @@ namespace SoundDiary
             SongsGrid.ItemsSource = library.Songs;
 
             RefreshGenreFilter();
+            SortBox.Items.Add("Без сортировки");
+            SortBox.Items.Add("По названию");
+            SortBox.Items.Add("По исполнителю");
+            SortBox.Items.Add("По оценке");
+            SortBox.SelectedIndex = 0;
+
+            SortBox.SelectionChanged += SortBox_SelectionChanged;
 
             SearchBox.TextChanged += SearchBox_TextChanged;
 
             UpdateSongCount();
 
             isInitializing = false;
+            ApplyFilters();
+        }
+
+        private void SortBox_SelectionChanged(
+    object sender, SelectionChangedEventArgs e)
+        {
             ApplyFilters();
         }
 
@@ -155,13 +168,30 @@ namespace SoundDiary
                     song.Genre == selectedGenre);
             }
 
-            SongsGrid.ItemsSource = filteredSongs.ToList();
-        }
+            var result = filteredSongs.ToList();
 
+            switch (SortBox.SelectedItem?.ToString())
+            {
+                case "По названию":
+                    result = result.OrderBy(song => song.Title).ToList();
+                    break;
+
+                case "По исполнителю":
+                    result = result.OrderBy(song => song.Artist).ToList();
+                    break;
+
+                case "По оценке":
+                    result = result.OrderByDescending(song => song.Rating).ToList();
+                    break;
+            }
+
+            SongsGrid.ItemsSource = result;
+        }
         private void ResetFilters_Click(object sender, RoutedEventArgs e)
         {
             SearchBox.Clear();
             GenreFilter.SelectedIndex = 0;
+            SortBox.SelectedIndex = 0;
             ApplyFilters();
         }
 
