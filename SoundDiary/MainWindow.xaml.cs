@@ -11,11 +11,13 @@ using System.Windows.Shapes;
 using SoundDiary.Models;
 using SoundDiary.Services;
 using System.Linq;
+using System;
 
 namespace SoundDiary
 {
     public partial class MainWindow : Window
     {
+        private bool isInitializing = true;
         private readonly JsonDataService dataService;
         private MusicLibrary library;
 
@@ -23,32 +25,55 @@ namespace SoundDiary
         {
             InitializeComponent();
 
-            GenreFilter.Items.Clear();
-            GenreFilter.Items.Add(new ComboBoxItem { Content = "Все жанры" });
-            GenreFilter.SelectedIndex = 0;
-
-            foreach (string genre in library.Songs
-                .Select(s => s.Genre)
-                .Where(g => !string.IsNullOrWhiteSpace(g))
-                .Distinct())
-            {
-                GenreFilter.Items.Add(new ComboBoxItem { Content = genre });
-            }
-
             dataService = new JsonDataService();
             library = dataService.Load();
 
             SongsGrid.ItemsSource = library.Songs;
+
+            RefreshGenreFilter();
+
+            SearchBox.TextChanged += SearchBox_TextChanged;
+
             UpdateSongCount();
+
+            isInitializing = false;
+            ApplyFilters();
         }
 
-        private void GenreFilter_SelectionChanged(
-    object sender, SelectionChangedEventArgs e)
+        private void EditSong_Click(object sender, RoutedEventArgs e)
+        {
+            if (SongsGrid.SelectedItem is Song selectedSong)
+            {
+                AddSongWindow window = new AddSongWindow(selectedSong);
+                window.Owner = this;
+
+                if (window.ShowDialog() == true)
+                {
+                    RefreshGenreFilter();
+                    ApplyFilters();
+                    dataService.Save(library);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Сначала выбери композицию.");
+            }
+        }
+
+        private void SearchBox_TextChanged(
+            object sender, TextChangedEventArgs e)
         {
             ApplyFilters();
         }
 
-        private void OpenCollections_Click(object sender, RoutedEventArgs e)
+        private void GenreFilter_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void OpenCollections_Click(
+            object sender, RoutedEventArgs e)
         {
             CollectionsWindow window =
                 new CollectionsWindow(library, dataService);
@@ -66,11 +91,11 @@ namespace SoundDiary
                 window.CreatedSong != null)
             {
                 library.Songs.Add(window.CreatedSong);
+
                 RefreshGenreFilter();
                 ApplyFilters();
                 UpdateSongCount();
-                dataService.Save(library);
-                UpdateSongCount();
+
                 dataService.Save(library);
             }
         }
@@ -88,11 +113,11 @@ namespace SoundDiary
                 if (result == MessageBoxResult.Yes)
                 {
                     library.Songs.Remove(selectedSong);
+
                     RefreshGenreFilter();
                     ApplyFilters();
                     UpdateSongCount();
-                    dataService.Save(library);
-                    UpdateSongCount();
+
                     dataService.Save(library);
                 }
             }
@@ -102,23 +127,20 @@ namespace SoundDiary
             }
         }
 
-
-        private void FilterSongs(object sender, RoutedEventArgs e)
-        {
-            ApplyFilters();
-        }
-
         private void ApplyFilters()
         {
-            string search = SearchBox.Text.Trim().ToLower();
+            if (isInitializing)
+                return;
+
+            string search = SearchBox.Text.Trim();
 
             string selectedGenre =
                 (GenreFilter.SelectedItem as ComboBoxItem)?.Content?.ToString()
                 ?? "Все жанры";
 
             var filteredSongs = library.Songs.Where(song =>
-                (song.Title ?? "").ToLower().Contains(search) ||
-                (song.Artist ?? "").ToLower().Contains(search));
+                song.Title.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                song.Artist.Contains(search, StringComparison.OrdinalIgnoreCase));
 
             if (selectedGenre != "Все жанры")
             {
@@ -131,7 +153,7 @@ namespace SoundDiary
 
         private void ResetFilters_Click(object sender, RoutedEventArgs e)
         {
-            SearchBox.Text = "";
+            SearchBox.Clear();
             GenreFilter.SelectedIndex = 0;
             ApplyFilters();
         }
@@ -145,7 +167,8 @@ namespace SoundDiary
             GenreFilter.SelectionChanged -= GenreFilter_SelectionChanged;
 
             GenreFilter.Items.Clear();
-            GenreFilter.Items.Add(new ComboBoxItem { Content = "Все жанры" });
+            GenreFilter.Items.Add(
+                new ComboBoxItem { Content = "Все жанры" });
 
             foreach (string genre in library.Songs
                 .Select(song => song.Genre)
@@ -153,12 +176,14 @@ namespace SoundDiary
                 .Distinct()
                 .OrderBy(genre => genre))
             {
-                GenreFilter.Items.Add(new ComboBoxItem { Content = genre });
+                GenreFilter.Items.Add(
+                    new ComboBoxItem { Content = genre });
             }
 
             GenreFilter.SelectedItem = GenreFilter.Items
                 .Cast<ComboBoxItem>()
-                .FirstOrDefault(item => item.Content?.ToString() == selectedGenre)
+                .FirstOrDefault(item =>
+                    item.Content?.ToString() == selectedGenre)
                 ?? GenreFilter.Items[0];
 
             GenreFilter.SelectionChanged += GenreFilter_SelectionChanged;

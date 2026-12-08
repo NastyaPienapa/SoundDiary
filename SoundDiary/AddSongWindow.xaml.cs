@@ -16,11 +16,28 @@ namespace SoundDiary
 {
     public partial class AddSongWindow : Window
     {
+        private readonly Song? songToEdit;
+
         public Song? CreatedSong { get; private set; }
 
-        public AddSongWindow()
+        public AddSongWindow(Song? song = null)
         {
             InitializeComponent();
+
+            songToEdit = song;
+
+            if (songToEdit != null)
+            {
+                TitleBox.Text = songToEdit.Title;
+                ArtistBox.Text = songToEdit.Artist;
+                AlbumBox.Text = songToEdit.Album;
+                GenreBox.Text = songToEdit.Genre;
+                RatingBox.Text = songToEdit.Rating.ToString();
+                NotesBox.Text = songToEdit.Notes;
+
+                SaveButton.Content = "Сохранить изменения";
+                Title = "Редактирование композиции";
+            }
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
@@ -39,15 +56,14 @@ namespace SoundDiary
                 return;
             }
 
-            CreatedSong = new Song
-            {
-                Title = TitleBox.Text,
-                Artist = ArtistBox.Text,
-                Album = AlbumBox.Text,
-                Genre = GenreBox.Text,
-                Rating = rating,
-                Notes = NotesBox.Text
-            };
+            CreatedSong = songToEdit ?? new Song();
+
+            CreatedSong.Title = TitleBox.Text;
+            CreatedSong.Artist = ArtistBox.Text;
+            CreatedSong.Album = AlbumBox.Text;
+            CreatedSong.Genre = GenreBox.Text;
+            CreatedSong.Rating = rating;
+            CreatedSong.Notes = NotesBox.Text;
 
             DialogResult = true;
         }
