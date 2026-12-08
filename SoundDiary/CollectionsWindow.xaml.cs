@@ -33,6 +33,24 @@ namespace SoundDiary
             RefreshCollections();
         }
 
+        private void OpenSongs_Click(object sender, RoutedEventArgs e)
+        {
+            if (CollectionsGrid.SelectedItem is not MoodCollection selectedCollection)
+            {
+                MessageBox.Show("Сначала выбери коллекцию.");
+                return;
+            }
+
+            CollectionSongsWindow window = new CollectionSongsWindow(
+                library,
+                selectedCollection,
+                dataService);
+
+            window.Owner = this;
+            window.ShowDialog();
+        }
+
+
         private void RefreshCollections()
         {
             CollectionsGrid.ItemsSource = null;
