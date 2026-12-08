@@ -146,6 +146,14 @@
                             Background="#393442"
                             Foreground="White"
                             Click="EditSong_Click"/>
+                    
+                    <Button Content="♫ Рулетка"
+                            Width="100"
+                            Height="38"
+                            Margin="0,0,10,0"
+                            Background="#393442"
+                            Foreground="White"
+                            Click="OpenRoulette_Click"/>
 
                     <Button Content="+ Добавить песню"
                             Width="155"
@@ -154,6 +162,7 @@
                             Foreground="White"
                             FontWeight="Bold"
                             Click="AddSong_Click"/>
+                    
                 </StackPanel>
             </DockPanel>
 

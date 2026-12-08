@@ -40,6 +40,13 @@ namespace SoundDiary
             ApplyFilters();
         }
 
+        private void OpenRoulette_Click(object sender, RoutedEventArgs e)
+        {
+            RouletteWindow window = new RouletteWindow(library);
+            window.Owner = this;
+            window.ShowDialog();
+        }
+
         private void EditSong_Click(object sender, RoutedEventArgs e)
         {
             if (SongsGrid.SelectedItem is Song selectedSong)
