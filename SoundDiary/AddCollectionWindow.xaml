@@ -4,10 +4,9 @@
         Title="Новая коллекция"
         Height="460" Width="430"
         WindowStartupLocation="CenterOwner"
-        ResizeMode="NoResize"
-        Background="#171923">
+        ResizeMode="NoResize">
 
-    <Grid Margin="28">
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -16,22 +15,23 @@
 
         <TextBlock Grid.Row="0"
                    Text="Новая коллекция"
-                   FontSize="25"
+                   FontSize="22"
                    FontWeight="Bold"
-                   Foreground="White"
                    Margin="0,0,0,20"/>
 
         <StackPanel Grid.Row="1">
-            <TextBlock Text="Название" Foreground="#AAB0C0"/>
-            <TextBox x:Name="NameBox"
-                     Margin="0,6,0,16"
-                     Padding="9"/>
 
-            <TextBlock Text="Настроение" Foreground="#AAB0C0"/>
+            <TextBlock Text="Название"/>
+            <TextBox x:Name="NameBox"
+                     Margin="0,5,0,16"
+                     Padding="7"/>
+
+            <TextBlock Text="Настроение"/>
             <ComboBox x:Name="MoodBox"
-                      Margin="0,6,0,16"
-                      Padding="8"
+                      Margin="0,5,0,16"
+                      Padding="7"
                       SelectedIndex="0">
+
                 <ComboBoxItem Content="Радость"/>
                 <ComboBoxItem Content="Грусть"/>
                 <ComboBoxItem Content="Спокойствие"/>
@@ -40,24 +40,24 @@
                 <ComboBoxItem Content="Романтика"/>
                 <ComboBoxItem Content="Меланхолия"/>
                 <ComboBoxItem Content="Другое"/>
+
             </ComboBox>
 
-            <TextBlock Text="Описание" Foreground="#AAB0C0"/>
+            <TextBlock Text="Описание"/>
             <TextBox x:Name="DescriptionBox"
                      Height="90"
-                     Margin="0,6,0,10"
-                     Padding="9"
+                     Margin="0,5,0,10"
+                     Padding="7"
                      AcceptsReturn="True"
                      TextWrapping="Wrap"
                      VerticalScrollBarVisibility="Auto"/>
+
         </StackPanel>
 
         <Button Grid.Row="2"
                 Content="Создать коллекцию"
-                Height="42"
-                Background="#8875E8"
-                Foreground="White"
-                FontWeight="Bold"
+                Height="35"
                 Click="Create_Click"/>
+
     </Grid>
 </Window>

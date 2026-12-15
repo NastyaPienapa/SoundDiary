@@ -5,10 +5,9 @@
         Height="650" Width="450"
         MinHeight="550"
         WindowStartupLocation="CenterOwner"
-        ResizeMode="CanResize"
-        Background="#171923">
+        ResizeMode="CanResize">
 
-    <Grid Margin="28">
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -17,59 +16,57 @@
 
         <TextBlock Grid.Row="0"
                    Text="Новая композиция"
-                   FontSize="25"
+                   FontSize="22"
                    FontWeight="Bold"
-                   Foreground="White"
                    Margin="0,0,0,20"/>
 
         <ScrollViewer Grid.Row="1"
-              VerticalScrollBarVisibility="Auto"
-              Padding="0,0,12,0">
+                      VerticalScrollBarVisibility="Auto"
+                      Padding="0,0,10,0">
+
             <StackPanel>
-
-                <TextBlock Text="Название" Foreground="#AAB0C0"/>
+                <TextBlock Text="Название"/>
                 <TextBox x:Name="TitleBox"
-                         Margin="0,6,0,15" Padding="9"/>
+                         Margin="0,5,0,15"
+                         Padding="7"/>
 
-                <TextBlock Text="Исполнитель" Foreground="#AAB0C0"/>
+                <TextBlock Text="Исполнитель"/>
                 <TextBox x:Name="ArtistBox"
-                         Margin="0,6,0,15" Padding="9"/>
+                         Margin="0,5,0,15"
+                         Padding="7"/>
 
-                <TextBlock Text="Альбом" Foreground="#AAB0C0"/>
+                <TextBlock Text="Альбом"/>
                 <TextBox x:Name="AlbumBox"
-                         Margin="0,6,0,15" Padding="9"/>
+                         Margin="0,5,0,15"
+                         Padding="7"/>
 
-                <TextBlock Text="Жанр" Foreground="#AAB0C0"/>
+                <TextBlock Text="Жанр"/>
                 <TextBox x:Name="GenreBox"
-                         Margin="0,6,0,15" Padding="9"/>
+                         Margin="0,5,0,15"
+                         Padding="7"/>
 
-                <TextBlock Text="Оценка (от 1 до 10)"
-                           Foreground="#AAB0C0"/>
+                <TextBlock Text="Оценка (от 1 до 10)"/>
                 <TextBox x:Name="RatingBox"
                          Text="10"
-                         Margin="0,6,0,15" Padding="9"/>
+                         Margin="0,5,0,15"
+                         Padding="7"/>
 
-                <TextBlock Text="Заметки" Foreground="#AAB0C0"/>
+                <TextBlock Text="Заметки"/>
                 <TextBox x:Name="NotesBox"
                          MinHeight="75"
-                         Margin="0,6,0,15"
-                         Padding="9"
+                         Margin="0,5,0,15"
+                         Padding="7"
                          AcceptsReturn="True"
                          TextWrapping="Wrap"
                          VerticalScrollBarVisibility="Auto"/>
-
             </StackPanel>
         </ScrollViewer>
 
-        <Button x:Name="SaveButton" 
+        <Button x:Name="SaveButton"
                 Grid.Row="2"
                 Content="Добавить композицию"
-                Height="43"
+                Height="35"
                 Margin="0,15,0,0"
-                Background="#8875E8"
-                Foreground="White"
-                FontWeight="Bold"
                 Click="Add_Click"/>
-
     </Grid>
 </Window>

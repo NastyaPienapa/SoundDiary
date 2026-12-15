@@ -4,10 +4,9 @@
         Title="Состав коллекции"
         Height="570" Width="780"
         MinHeight="450" MinWidth="650"
-        WindowStartupLocation="CenterOwner"
-        Background="#171923">
+        WindowStartupLocation="CenterOwner">
 
-    <Grid Margin="28">
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -15,32 +14,31 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+
             <TextBlock x:Name="CollectionTitle"
                        Text="Коллекция"
-                       FontSize="26"
-                       FontWeight="Bold"
-                       Foreground="White"/>
+                       FontSize="22"
+                       FontWeight="Bold"/>
 
             <TextBlock Text="Добавляй любимые композиции"
-                       Foreground="#9298AA"
-                       Margin="0,7,0,0"/>
+                       Margin="0,5,0,0"/>
         </StackPanel>
 
-        <DockPanel Grid.Row="1" Margin="0,0,0,18">
+        <DockPanel Grid.Row="1"
+                   Margin="0,0,0,15">
+
             <ComboBox x:Name="AvailableSongsBox"
-                      Height="38"
+                      Height="32"
                       MinWidth="250"
                       DisplayMemberPath="Title"
                       VerticalContentAlignment="Center"/>
 
             <Button Content="Добавить"
-                    Width="110"
-                    Height="38"
-                    Margin="12,0,0,0"
-                    Background="#8875E8"
-                    Foreground="White"
-                    FontWeight="Bold"
+                    Width="100"
+                    Height="32"
+                    Margin="10,0,0,0"
                     Click="AddSong_Click"/>
         </DockPanel>
 
@@ -50,13 +48,7 @@
                   IsReadOnly="True"
                   CanUserAddRows="False"
                   SelectionMode="Single"
-                  Background="#202330"
-                  Foreground="White"
-                  BorderThickness="0"
-                  GridLinesVisibility="Horizontal"
-                  HorizontalGridLinesBrush="#343849"
-                  RowBackground="#202330"
-                  AlternatingRowBackground="#272B3A">
+                  GridLinesVisibility="All">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Название"
@@ -75,12 +67,10 @@
 
         <Button Grid.Row="3"
                 Content="Убрать выбранную песню"
-                Height="40"
+                Height="35"
                 Width="210"
                 HorizontalAlignment="Right"
-                Margin="0,18,0,0"
-                Background="#393442"
-                Foreground="White"
+                Margin="0,15,0,0"
                 Click="RemoveSong_Click"/>
     </Grid>
 </Window>
