@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterOwner"
         ResizeMode="CanResize">
 
-    <Grid Margin="25">
+    <Grid Margin="25" >
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -20,15 +20,15 @@
         <StackPanel Grid.Row="0">
             <TextBlock Text="Музыкальная рулетка"
                        FontSize="23"
-                       FontWeight="Bold"/>
+                       FontWeight="Bold" Height="27"/>
 
-            <TextBlock Text="Не знаешь, что послушать? Доверься случаю!"
-                       Margin="0,6,0,20"/>
+            <TextBlock
+                       Margin="0,6,0,20" FontSize="15" Height="20"><Run Text="Не знаешь, что послушать? "/><Run Text="Рулетка тебе в этом поможет! "/></TextBlock>
         </StackPanel>
 
         <StackPanel Grid.Row="1">
             <TextBlock Text="Выбери источник композиций:"
-                       Margin="0,0,0,7"/>
+                       Margin="0,0,0,7" FontSize="15"/>
 
             <ComboBox x:Name="CollectionBox"
                       Height="35"
@@ -38,6 +38,7 @@
 
         <GroupBox Grid.Row="2"
                   Header="Твой следующий трек"
+                  FontSize="15"
                   Padding="15"
                   Margin="0,15,0,15">
 
@@ -50,6 +51,7 @@
                        HorizontalAlignment="Stretch"
                        VerticalAlignment="Center"
                        MinHeight="100"/>
+            
         </GroupBox>
 
         <Button Grid.Row="3"
