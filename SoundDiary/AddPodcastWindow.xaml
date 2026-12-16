@@ -1,0 +1,47 @@
+<local:BaseWindow x:Class="SoundDiary.AddPodcastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SoundDiary"
+        Title="Добавить подкаст"
+        Height="610" Width="460"
+        MinHeight="540"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Подкаст / выпуск"
+                   FontSize="22" FontWeight="Bold" Margin="0,0,0,18"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,10,0">
+            <StackPanel>
+                <TextBlock Text="Название"/>
+                <TextBox x:Name="TitleBox" Margin="0,5,0,13" Padding="7"/>
+
+                <TextBlock Text="Автор / ведущий"/>
+                <TextBox x:Name="AuthorBox" Margin="0,5,0,13" Padding="7"/>
+
+                <TextBlock Text="Категория"/>
+                <TextBox x:Name="CategoryBox" Margin="0,5,0,13" Padding="7"/>
+
+                <TextBlock Text="Номер выпуска"/>
+                <TextBox x:Name="EpisodeNumberBox" Text="1" Margin="0,5,0,13" Padding="7"/>
+
+                <TextBlock Text="Длительность (минуты)"/>
+                <TextBox x:Name="DurationBox" Text="30" Margin="0,5,0,13" Padding="7"/>
+
+                <TextBlock Text="Заметки"/>
+                <TextBox x:Name="NotesBox" MinHeight="70" Margin="0,5,0,13"
+                         Padding="7" AcceptsReturn="True" TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button x:Name="SaveButton" Grid.Row="2" Content="Добавить подкаст"
+                Height="35" Margin="0,14,0,0" Click="Save_Click"/>
+    </Grid>
+</local:BaseWindow>

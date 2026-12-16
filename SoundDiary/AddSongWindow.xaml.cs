@@ -20,6 +20,8 @@ namespace SoundDiary
 
         public Song? CreatedSong { get; private set; }
 
+        //получ песн но не замен
+
         public AddSongWindow(Song? song = null)
         {
             InitializeComponent();

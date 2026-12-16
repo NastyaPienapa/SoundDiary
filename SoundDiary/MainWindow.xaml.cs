@@ -20,7 +20,7 @@ namespace SoundDiary
     {
         private bool isInitializing = true;
         private IDataStorage dataService = null!;
-        private static readonly string StorageSettingsPath = Path.Combine(AppContext.BaseDirectory, "storage-format.txt");
+        private static readonly string StorageSettingsPath = System.IO.Path.Combine(AppContext.BaseDirectory, "storage-format.txt");
         private MusicLibrary library = null!;
 
         public MainWindow()
@@ -147,6 +147,14 @@ namespace SoundDiary
             ApplyFilters();
         }
 
+        private void OpenPodcasts_Click(object sender, RoutedEventArgs e)
+        {
+            PodcastsWindow window = new PodcastsWindow(library, dataService);
+            window.Owner = this;
+            window.ShowDialog();
+            UpdateSongCount();
+        }
+
         private void OpenCollections_Click(
             object sender, RoutedEventArgs e)
         {
@@ -265,8 +273,9 @@ namespace SoundDiary
 
         private void UpdateSongCount()
         {
+            int totalAudioMaterials = library.GetAllItems().Count();
             SongCountText.Text =
-                $"Всего композиций: {library.Songs.Count}";
+                $"Всего аудио: {totalAudioMaterials} (песен: {library.Songs.Count}, подкастов: {library.Podcasts.Count})";
         }
 
         protected override void OnClosed(EventArgs e)
