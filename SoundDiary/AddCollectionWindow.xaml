@@ -1,6 +1,7 @@
-﻿<Window x:Class="SoundDiary.AddCollectionWindow"
+<local:BaseWindow x:Class="SoundDiary.AddCollectionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SoundDiary"
         Title="Новая коллекция"
         Height="460" Width="430"
         WindowStartupLocation="CenterOwner"
@@ -60,4 +61,4 @@
                 Click="Create_Click"/>
 
     </Grid>
-</Window>
+</local:BaseWindow>

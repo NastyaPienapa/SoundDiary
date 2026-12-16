@@ -1,6 +1,7 @@
-﻿<Window x:Class="SoundDiary.CollectionsWindow"
+<local:BaseWindow x:Class="SoundDiary.CollectionsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SoundDiary"
         Title="Мои коллекции"
         Height="620" Width="850"
         MinHeight="500" MinWidth="700"
@@ -80,4 +81,4 @@
                     Click="DeleteCollection_Click"/>
         </StackPanel>
     </Grid>
-</Window>
+</local:BaseWindow>

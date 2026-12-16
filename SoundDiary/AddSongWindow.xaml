@@ -1,6 +1,7 @@
-﻿<Window x:Class="SoundDiary.AddSongWindow"
+<local:BaseWindow x:Class="SoundDiary.AddSongWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SoundDiary"
         Title="Добавить песню"
         Height="650" Width="450"
         MinHeight="550"
@@ -69,4 +70,4 @@
                 Margin="0,15,0,0"
                 Click="Add_Click"/>
     </Grid>
-</Window>
+</local:BaseWindow>

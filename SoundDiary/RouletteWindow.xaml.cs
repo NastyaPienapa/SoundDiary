@@ -17,7 +17,7 @@ using SoundDiary.Models;
 
 namespace SoundDiary
 {
-    public partial class RouletteWindow : Window
+    public partial class RouletteWindow : BaseWindow
     {
         private readonly MusicLibrary library;
 

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,7 +14,7 @@ using SoundDiary.Models;
 
 namespace SoundDiary
 {
-    public partial class AddSongWindow : Window
+    public partial class AddSongWindow : BaseWindow
     {
         private readonly Song? songToEdit;
 
@@ -45,14 +45,14 @@ namespace SoundDiary
             if (string.IsNullOrWhiteSpace(TitleBox.Text) ||
                 string.IsNullOrWhiteSpace(ArtistBox.Text))
             {
-                MessageBox.Show("Укажи название и исполнителя.");
+                ShowError("Укажи название и исполнителя.");
                 return;
             }
 
             if (!int.TryParse(RatingBox.Text, out int rating) ||
                 rating < 1 || rating > 10)
             {
-                MessageBox.Show("Оценка должна быть от 1 до 10.");
+                ShowError("Оценка должна быть от 1 до 10.");
                 return;
             }
 

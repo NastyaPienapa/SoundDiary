@@ -1,25 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using System.IO;
 using System.Text.Json;
 using SoundDiary.Models;
 
 namespace SoundDiary.Services
 {
-    public class JsonDataService
+    public class JsonDataService : IDataStorage
     {
-        private readonly string filePath = "library.json";
+        private readonly string filePath;
+
+        public JsonDataService(string filePath = "library.json")
+        {
+            this.filePath = Path.Combine(AppContext.BaseDirectory, filePath);
+        }
 
         public void Save(MusicLibrary library)
         {
             string json = JsonSerializer.Serialize(
                 library,
-                new JsonSerializerOptions { WriteIndented = true }
-            );
+                new JsonSerializerOptions { WriteIndented = true });
 
             File.WriteAllText(filePath, json);
         }
@@ -27,12 +25,9 @@ namespace SoundDiary.Services
         public MusicLibrary Load()
         {
             if (!File.Exists(filePath))
-            {
                 return new MusicLibrary();
-            }
 
             string json = File.ReadAllText(filePath);
-
             return JsonSerializer.Deserialize<MusicLibrary>(json)
                    ?? new MusicLibrary();
         }

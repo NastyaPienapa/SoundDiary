@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,18 +18,18 @@ using SoundDiary.Services;
 
 namespace SoundDiary
 {
-    public partial class CollectionSongsWindow : Window
+    public partial class CollectionSongsWindow : BaseWindow
     {
         private readonly MusicLibrary library;
         private readonly MoodCollection collection;
-        private readonly JsonDataService dataService;
+        private readonly IDataStorage dataService;
 
         private readonly ObservableCollection<Song> collectionSongs = new();
 
         public CollectionSongsWindow(
             MusicLibrary library,
             MoodCollection collection,
-            JsonDataService dataService)
+            IDataStorage dataService)
         {
             InitializeComponent();
 
@@ -65,13 +65,13 @@ namespace SoundDiary
         {
             if (AvailableSongsBox.SelectedItem is not Song selectedSong)
             {
-                MessageBox.Show("Выбери песню из списка.");
+                ShowError("Выбери песню из списка.");
                 return;
             }
 
             if (collection.SongIds.Contains(selectedSong.Id))
             {
-                MessageBox.Show("Эта песня уже есть в коллекции.");
+                ShowError("Эта песня уже есть в коллекции.");
                 return;
             }
 
@@ -86,7 +86,7 @@ namespace SoundDiary
         {
             if (CollectionSongsGrid.SelectedItem is not Song selectedSong)
             {
-                MessageBox.Show("Сначала выбери песню.");
+                ShowError("Сначала выбери песню.");
                 return;
             }
 

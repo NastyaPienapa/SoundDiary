@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,14 +16,14 @@ using SoundDiary.Services;
 
 namespace SoundDiary
 {
-    public partial class CollectionsWindow : Window
+    public partial class CollectionsWindow : BaseWindow
     {
         private readonly MusicLibrary library;
-        private readonly JsonDataService dataService;
+        private readonly IDataStorage dataService;
 
         public CollectionsWindow(
             MusicLibrary library,
-            JsonDataService dataService)
+            IDataStorage dataService)
         {
             InitializeComponent();
 
@@ -37,7 +37,7 @@ namespace SoundDiary
         {
             if (CollectionsGrid.SelectedItem is not MoodCollection selectedCollection)
             {
-                MessageBox.Show("Сначала выбери коллекцию.");
+                ShowError("Сначала выбери коллекцию.");
                 return;
             }
 
@@ -79,13 +79,7 @@ namespace SoundDiary
         {
             if (CollectionsGrid.SelectedItem is MoodCollection selectedCollection)
             {
-                MessageBoxResult result = MessageBox.Show(
-                    "Удалить выбранную коллекцию?",
-                    "Подтверждение",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question);
-
-                if (result == MessageBoxResult.Yes)
+                if (ConfirmAction("Удалить выбранную коллекцию?"))
                 {
                     library.Collections.Remove(selectedCollection);
 
@@ -95,7 +89,7 @@ namespace SoundDiary
             }
             else
             {
-                MessageBox.Show("Сначала выбери коллекцию.");
+                ShowError("Сначала выбери коллекцию.");
             }
         }
     }

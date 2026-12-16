@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +15,7 @@ using SoundDiary.Models;
 
 namespace SoundDiary
 {
-    public partial class AddCollectionWindow : Window
+    public partial class AddCollectionWindow : BaseWindow
     {
         public MoodCollection? CreatedCollection { get; private set; }
 
@@ -28,7 +28,7 @@ namespace SoundDiary
         {
             if (string.IsNullOrWhiteSpace(NameBox.Text))
             {
-                MessageBox.Show("Укажи название коллекции.");
+                ShowError("Укажи название коллекции.");
                 return;
             }
 

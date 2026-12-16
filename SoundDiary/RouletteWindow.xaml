@@ -1,6 +1,7 @@
-﻿<Window x:Class="SoundDiary.RouletteWindow"
+<local:BaseWindow x:Class="SoundDiary.RouletteWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SoundDiary"
         Title="Музыкальная рулетка"
         Height="600"
         Width="650"
@@ -60,4 +61,4 @@
                 FontSize="15"
                 Click="ChooseSong_Click"/>
     </Grid>
-</Window>
+</local:BaseWindow>

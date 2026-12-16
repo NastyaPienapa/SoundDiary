@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -12,21 +12,40 @@ using SoundDiary.Models;
 using SoundDiary.Services;
 using System.Linq;
 using System;
+using System.IO;
 
 namespace SoundDiary
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : BaseWindow
     {
         private bool isInitializing = true;
-        private readonly JsonDataService dataService;
-        private MusicLibrary library;
+        private IDataStorage dataService = null!;
+        private static readonly string StorageSettingsPath = Path.Combine(AppContext.BaseDirectory, "storage-format.txt");
+        private MusicLibrary library = null!;
 
         public MainWindow()
         {
             InitializeComponent();
 
-            dataService = new JsonDataService();
+            StorageFormatBox.ItemsSource = new[] { "JSON", "XML" };
+
+            string savedFormat = "JSON";
+            if (File.Exists(StorageSettingsPath))
+            {
+                string value = File.ReadAllText(StorageSettingsPath).Trim();
+                if (value.Equals("XML", StringComparison.OrdinalIgnoreCase))
+                    savedFormat = "XML";
+            }
+
+            StorageFormatBox.SelectedItem = savedFormat;
+            dataService = StorageFactory.Create(savedFormat);
             library = dataService.Load();
+
+            library.SongAdded += Library_SongAdded;
+            library.SongRemoved += Library_SongRemoved;
+            library.SongUpdated += Library_SongUpdated;
+
+            StorageFormatBox.SelectionChanged += StorageFormatBox_SelectionChanged;
 
             SongsGrid.ItemsSource = library.Songs;
 
@@ -45,6 +64,44 @@ namespace SoundDiary
 
             isInitializing = false;
             ApplyFilters();
+        }
+
+        private void Library_SongAdded(object? sender, SongEventArgs e)
+        {
+            RefreshAfterSongChange();
+        }
+
+        private void Library_SongRemoved(object? sender, SongEventArgs e)
+        {
+            RefreshAfterSongChange();
+        }
+
+        private void Library_SongUpdated(object? sender, SongEventArgs e)
+        {
+            RefreshAfterSongChange();
+        }
+
+        private void RefreshAfterSongChange()
+        {
+            RefreshGenreFilter();
+            ApplyFilters();
+            UpdateSongCount();
+            dataService.Save(library);
+        }
+
+        private void StorageFormatBox_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+        {
+            if (StorageFormatBox.SelectedItem is not string format || library == null)
+                return;
+
+            // При смене формата переносим текущие данные в выбранное хранилище.
+            IDataStorage newStorage = StorageFactory.Create(format);
+            newStorage.Save(library);
+            dataService = newStorage;
+            File.WriteAllText(StorageSettingsPath, format);
+
+            ShowInfo($"Библиотека теперь сохраняется в формате {format}.");
         }
 
         private void SortBox_SelectionChanged(
@@ -69,14 +126,12 @@ namespace SoundDiary
 
                 if (window.ShowDialog() == true)
                 {
-                    RefreshGenreFilter();
-                    ApplyFilters();
-                    dataService.Save(library);
+                    library.NotifySongUpdated(selectedSong);
                 }
             }
             else
             {
-                MessageBox.Show("Сначала выбери композицию.");
+                ShowError("Сначала выбери композицию.");
             }
         }
 
@@ -102,7 +157,7 @@ namespace SoundDiary
             window.ShowDialog();
         }
 
-        private void AddSong_Click(object sender, RoutedEventArgs e)
+        private void AddSong_Click(object sender, RoutedEventArgs e) // Обработчик
         {
             AddSongWindow window = new AddSongWindow();
             window.Owner = this;
@@ -110,13 +165,7 @@ namespace SoundDiary
             if (window.ShowDialog() == true &&
                 window.CreatedSong != null)
             {
-                library.Songs.Add(window.CreatedSong);
-
-                RefreshGenreFilter();
-                ApplyFilters();
-                UpdateSongCount();
-
-                dataService.Save(library);
+                library.AddSong(window.CreatedSong);
             }
         }
 
@@ -124,26 +173,14 @@ namespace SoundDiary
         {
             if (SongsGrid.SelectedItem is Song selectedSong)
             {
-                MessageBoxResult result = MessageBox.Show(
-                    "Удалить выбранную композицию?",
-                    "Подтверждение",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question);
-
-                if (result == MessageBoxResult.Yes)
+                if (ConfirmAction("Удалить выбранную композицию?"))
                 {
-                    library.Songs.Remove(selectedSong);
-
-                    RefreshGenreFilter();
-                    ApplyFilters();
-                    UpdateSongCount();
-
-                    dataService.Save(library);
+                    library.RemoveSong(selectedSong);
                 }
             }
             else
             {
-                MessageBox.Show("Сначала выбери композицию.");
+                ShowError("Сначала выбери композицию.");
             }
         }
 
